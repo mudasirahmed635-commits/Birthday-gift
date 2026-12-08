@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Dua 🎂</title>
+<meta name="claude:search" content="A birthday greeting page for Dua. A pink and cream cake with candles you tap to blow out, which sets off confetti and reveals a heartfelt birthday message. Floating hearts and petals drift in the background. Similar to an animated e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Caveat:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff6e9; --cream2:#fdebd8; --blush:#ffd9e4; --pink:#f7a8c0; --rose:#e0587f; --ink:#6b2f45;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--ink); font-family:'Nunito',system-ui,sans-serif;
+  background:radial-gradient(circle at 20% 10%,var(--blush) 0,transparent 45%),
+             radial-gradient(circle at 85% 80%,#ffe3ec 0,transparent 50%),var(--cream);
+  overflow-x:hidden; text-align:center;
+}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-40px;opacity:.7;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:48px 20px 64px}
+.small{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--rose);margin:0}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(2.6rem,10vw,5rem);line-height:1.05;margin:.1em 0 .15em;letter-spacing:-.01em}
+h1 .l{display:inline-block;opacity:0;transform:translateY(40px) rotate(-8deg);animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.name{display:block;font-style:italic;font-weight:400;color:var(--rose);font-size:1.15em}
+.sub{max-width:34ch;margin:0 auto 12px;font-size:1.1rem;line-height:1.6}
+
+/* cake */
+.stage{margin:20px auto 0;width:260px;position:relative}
+.cake{width:260px;height:230px;position:relative;margin-top:60px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px}
+.t1{width:260px;height:90px;bottom:0;background:var(--pink);box-shadow:inset 0 -10px 0 rgba(0,0,0,.05)}
+.t2{width:190px;height:70px;bottom:90px;background:var(--blush)}
+.t3{width:120px;height:55px;bottom:160px;background:#fff;border:3px solid var(--blush)}
+.drip{position:absolute;left:0;right:0;top:-2px;height:22px;background:var(--cream);
+  -webkit-mask:radial-gradient(circle 11px at 11px 0,#000 98%,transparent) 0 0/36px 100%;mask:radial-gradient(circle 11px at 11px 0,#000 98%,transparent) 0 0/36px 100%;border-radius:18px 18px 0 0}
+.t1 .drip{background:var(--cream)} .t2 .drip{background:#fff}
+.plate{position:absolute;bottom:-10px;left:-20px;right:-20px;height:14px;background:var(--cream2);border-radius:50%;box-shadow:0 6px 14px rgba(224,88,127,.2)}
+.candles{position:absolute;left:50%;bottom:214px;transform:translateX(-50%);display:flex;gap:22px;cursor:pointer;
+  background:none;border:0;padding:6px 10px;font:inherit}
+.candles:focus-visible{outline:3px solid var(--rose);outline-offset:6px;border-radius:12px}
+.c{width:10px;height:42px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 6px,var(--pink) 6px 12px);position:relative}
+.flame{position:absolute;left:50%;top:-24px;width:14px;height:22px;margin-left:-7px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;
+  background:radial-gradient(circle at 50% 70%,#fff3b0,#ffb347 70%);box-shadow:0 0 18px 6px rgba(255,190,90,.55);
+  transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate;transition:opacity .4s,transform .4s}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1,.94) rotate(3deg)}}
+.out .flame{opacity:0;transform:scale(.2) translateY(-14px);animation:none}
+.smoke{position:absolute;left:50%;top:-30px;width:6px;height:30px;margin-left:-3px;border-radius:6px;background:rgba(107,47,69,.18);opacity:0}
+.out .smoke{animation:smoke 1.6s ease-out}
+@keyframes smoke{0%{opacity:.6;transform:translateY(0) scaleX(1)}100%{opacity:0;transform:translateY(-50px) scaleX(2.5)}}
+.hint{font-family:'Caveat',cursive;font-size:1.6rem;color:var(--rose);margin:26px 0 0;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.out~.hint,.done .hint{display:none}
+
+/* message */
+.card{margin:40px auto 0;max-width:520px;background:rgba(255,255,255,.75);border:2px solid var(--blush);border-radius:28px;
+  padding:34px 28px;box-shadow:0 18px 40px rgba(224,88,127,.15);display:none;position:relative}
+.card.show{display:block;animation:cardIn .9s cubic-bezier(.2,1.2,.4,1)}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
+.card h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .5em}
+.card p{line-height:1.75;font-size:1.08rem;margin:.7em 0}
+.sign{font-family:'Caveat',cursive;font-size:2rem;color:var(--rose);margin-top:1em!important}
+button.again{margin-top:10px;font:inherit;font-weight:600;color:#fff;background:var(--rose);border:0;border-radius:999px;padding:12px 26px;cursor:pointer;transition:transform .2s}
+button.again:hover{transform:scale(1.06)} button.again:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btns button.again{margin-top:0}
+button.ghost{background:#fff;color:var(--rose);border:2px solid var(--pink)}
+.ar{font-size:1.7rem;color:var(--rose);margin:.2em 0 0!important;line-height:1.6!important;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif}
+.wish{margin:18px 0;padding:14px 16px;border-radius:18px;background:var(--cream);border:1px solid var(--blush);text-align:center;opacity:0;animation:wishIn .7s ease forwards}
+.wish p{margin:.2em 0}
+.wish b{font-family:'Fraunces',Georgia,serif;font-weight:600}
+.wish i{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--rose);font-style:normal}
+.card.show .wish:nth-of-type(1){animation-delay:.4s}.card.show .wish:nth-of-type(2){animation-delay:.9s}.card.show .wish:nth-of-type(3){animation-delay:1.4s}.card.show .wish:nth-of-type(4){animation-delay:1.9s}.card.show .wish:nth-of-type(5){animation-delay:2.4s}
+@keyframes wishIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .float{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main>
+  <p class="small">a little something for you…</p>
+  <h1 id="title" aria-label="Happy Birthday Dua"><span>Happy Birthday</span><span class="name">Dua</span></h1>
+  <p class="sub">Make a wish, then tap the candles to blow them out.</p>
+
+  <div class="stage" id="stage">
+    <div class="cake">
+      <div class="tier t3"><div class="drip"></div></div>
+      <div class="tier t2"><div class="drip"></div></div>
+      <div class="tier t1"><div class="drip"></div></div>
+      <div class="plate"></div>
+      <button class="candles" id="candles" aria-label="Blow out the candles">
+        <div class="c"><i class="flame"></i><i class="smoke"></i></div>
+        <div class="c"><i class="flame" style="animation-delay:.15s"></i><i class="smoke"></i></div>
+        <div class="c"><i class="flame" style="animation-delay:.3s"></i><i class="smoke"></i></div>
+      </button>
+    </div>
+  </div>
+  <p class="hint" id="hint">tap the candles ✨</p>
+
+  <section class="card" id="card" aria-live="polite">
+    <h2>Dear Dua 💖</h2>
+    <p>Today is all about you. I hope your day is filled with laughter, love, your favorite sweets, and everything that makes you smile.</p>
+    <p>You make the people around you feel lighter and happier just by being you. Never lose that sparkle.</p>
+    <p>May this new year bring you peace, big dreams that come true, and countless beautiful moments.</p>
+    <p class="sign">Happy Birthday, Dua! 🎂🌸</p>
+    <div class="btns">
+      <button class="again" id="more">More wishes 💌</button>
+      <button class="again ghost" id="again">Light the candles again</button>
+    </div>
+  </section>
+
+  <section class="card" id="card2" aria-live="polite">
+    <h2>Duas for you 🤲</h2>
+    <div class="wish">
+      <p class="ar" lang="ar" dir="rtl">بَارَكَ اللَّهُ فِيكِ</p>
+      <p><b>Barakallahu feeki</b></p>
+      <p>May Allah bless you, today and always.</p>
+    </div>
+    <div class="wish">
+      <p class="ar" lang="ar" dir="rtl">بَارَكَ اللَّهُ فِي عُمْرِكِ</p>
+      <p><b>Barakallahu fi umrik</b></p>
+      <p>May Allah bless your life with barakah in every year ahead.</p>
+    </div>
+    <div class="wish">
+      <p>May Allah fill your life with happiness, good health and peace of heart.</p>
+    </div>
+    <div class="wish">
+      <p>May Allah make every step of your journey easy and grant you success in this world and the Hereafter.</p>
+    </div>
+    <div class="wish">
+      <p>May Allah protect you, guide you, and keep you smiling always.</p>
+      <p><i>Ameen 🤍</i></p>
+    </div>
+    <p class="sign">Happy Birthday, Dua! 🎂🌸</p>
+    <div class="btns">
+      <button class="again ghost" id="back">Back</button>
+      <button class="again" id="more2">Next page 💌</button>
+    </div>
+  </section>
+
+  <section class="card" id="card3" aria-live="polite">
+    <h2>Wishes from my heart 💗</h2>
+    <div class="wish"><p>May every dream you carry quietly in your heart find its way to you.</p></div>
+    <div class="wish"><p>May you always be surrounded by people who love you and make you feel at home.</p></div>
+    <div class="wish"><p>May your days be as soft and sweet as a pink and cream birthday cake.</p></div>
+    <div class="wish"><p>May you laugh so much this year that your cheeks hurt, in the best way.</p></div>
+    <div class="wish"><p>You deserve every good thing that is coming to you. 🌷</p></div>
+    <div class="btns">
+      <button class="again ghost" id="back3">Back</button>
+      <button class="again" id="more3">Last page 🌙</button>
+    </div>
+  </section>
+
+  <section class="card" id="card4" aria-live="polite">
+    <h2>One last dua 🌙</h2>
+    <div class="wish">
+      <p class="ar" lang="ar" dir="rtl">كُلُّ عَامٍ وَأَنْتِ بِخَيْرٍ</p>
+      <p><b>Kullu aam wa anti bikhair</b></p>
+      <p>May every year find you well and happy.</p>
+    </div>
+    <div class="wish"><p>May Allah keep your heart full of light, faith and gratitude.</p></div>
+    <div class="wish"><p>May Allah make this year your best year yet and fulfill your good wishes.</p></div>
+    <div class="wish"><p>May Allah always keep you close to the ones you love and shower you with His mercy.</p><p><i>Ameen 🤍</i></p></div>
+    <p class="sign">Happy Birthday, Dua! 🎂🌸<br>With love and duas, always 💖</p>
+    <div class="btns">
+      <button class="again ghost" id="back4">Back</button>
+      <button class="again" id="again2">Light the candles again</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// Title letters, animated once on load
+(function(){
+  var t=document.getElementById('title'), n=0;
+  [].forEach.call(t.children,function(el){
+    var txt=el.textContent; el.textContent=''; el.setAttribute('aria-hidden','true');
+    txt.split('').forEach(function(ch){
+      var s=document.createElement('span'); s.className='l';
+      s.textContent=ch===' '?'\u00A0':ch; s.style.animationDelay=(0.2+n*0.05)+'s'; n++;
+      el.appendChild(s);
+    });
+  });
+})();
+
+// Floating hearts and petals
+(function(){
+  var bg=document.getElementById('bg'), icons=['💗','🌸','💖','🌷','✨','🤍'];
+  for(var i=0;i<16;i++){
+    var s=document.createElement('span'); s.className='float';
+    s.textContent=icons[i%icons.length];
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(14+Math.random()*22)+'px';
+    s.style.animationDuration=(12+Math.random()*14)+'s';
+    s.style.animationDelay=(-Math.random()*20)+'s';
+    bg.appendChild(s);
+  }
+})();
+
+// Confetti
+var cv=document.getElementById('confetti'), cx=cv.getContext('2d'), parts=[], running=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size(); addEventListener('resize',size);
+function burst(){
+  var colors=['#f7a8c0','#e0587f','#ffd9e4','#ffe9b8','#ffffff','#ffb3c8'];
+  for(var i=0;i<160;i++){
+    var side=i%2?1:-1;
+    parts.push({x:innerWidth/2,y:innerHeight*0.45,vx:(Math.random()*9+2)*(Math.random()<.5?-1:1),vy:-(Math.random()*13+4),
+      w:6+Math.random()*7,h:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:colors[i%colors.length],life:0});
+  }
+  if(!running){running=true;requestAnimationFrame(tick)}
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.y<innerHeight+30&&p.life<260});
+  parts.forEach(function(p){
+    p.vy+=.28; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
+  });
+  if(parts.length) requestAnimationFrame(tick); else running=false;
+}
+
+// Blow out candles
+var stage=document.getElementById('stage'), card=document.getElementById('card'),
+    hint=document.getElementById('hint'), btn=document.getElementById('candles');
+function blow(){
+  if(stage.classList.contains('out')) return;
+  stage.classList.add('out'); hint.style.display='none';
+  setTimeout(function(){
+    burst(); card.classList.add('show');
+    setTimeout(burst,600);
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+  },700);
+}
+btn.addEventListener('click',blow);
+document.getElementById('again').addEventListener('click',function(){
+  stage.classList.remove('out'); [].forEach.call(document.querySelectorAll('.card'),function(c){c.classList.remove('show')}); hint.style.display='';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+var pages=['card','card2','card3','card4'].map(function(id){return document.getElementById(id)});
+function go(i){
+  pages.forEach(function(p){p.classList.remove('show')});
+  pages[i].classList.add('show'); if(i>0) burst();
+  pages[i].scrollIntoView({behavior:'smooth',block:'start'});
+}
+[['more',1],['back',0],['more2',2],['back3',1],['more3',3],['back4',2]].forEach(function(m){
+  document.getElementById(m[0]).addEventListener('click',function(){go(m[1])});
+});
+document.getElementById('again2').addEventListener('click',function(){document.getElementById('again').click()});
+</script>
+</body>
+</html>
